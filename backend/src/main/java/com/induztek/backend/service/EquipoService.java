@@ -41,6 +41,7 @@ public class EquipoService {
         equipo.setId(null);
         equipo.setCodigo(codigo);
         equipo.setTipo(equipo.getTipo().trim());
+        equipo.setFotoUrl(equipo.getFotoUrl().trim());
         return equipoRepository.save(equipo);
     }
 
@@ -56,7 +57,7 @@ public class EquipoService {
 
         existente.setCodigo(codigo);
         existente.setTipo(datos.getTipo().trim());
-        existente.setDescripcion(datos.getDescripcion());
+        existente.setFotoUrl(datos.getFotoUrl().trim());
         return equipoRepository.save(existente);
     }
 

@@ -24,19 +24,16 @@ public class Equipo {
     @Column(nullable = false)
     private String tipo;
 
-    @Size(max = 255, message = "La descripción no puede superar 255 caracteres.")
-    private String descripcion;
-
     @Size(max = 255, message = "La URL de la foto no puede superar 255 caracteres.")
     private String fotoUrl;
 
     public Equipo() {
     }
 
-    public Equipo(String codigo, String tipo, String descripcion) {
+    public Equipo(String codigo, String tipo, String fotoUrl) {
         this.codigo = codigo;
         this.tipo = tipo;
-        this.descripcion = descripcion;
+        this.fotoUrl = fotoUrl;
     }
 
     public Long getId() {
@@ -61,14 +58,6 @@ public class Equipo {
 
     public void setTipo(String tipo) {
         this.tipo = tipo;
-    }
-
-    public String getDescripcion() {
-        return descripcion;
-    }
-
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
     }
 
     public String getFotoUrl() {
