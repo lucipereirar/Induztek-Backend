@@ -4,6 +4,8 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 @Entity
 @Table(name = "mediciones")
@@ -16,12 +18,13 @@ public class Medicion {
     @JsonIgnore
     @ManyToOne
     @JoinColumn(name = "prueba_id", nullable = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Prueba prueba;
 
-    @NotBlank
+    @NotBlank(message = "El nombre de la medición es obligatorio.")
     private String nombre;
 
-    @NotNull
+    @NotNull(message = "El valor de la medición es obligatorio.")
     private Double valor;
 
     private Double minimoAceptable;

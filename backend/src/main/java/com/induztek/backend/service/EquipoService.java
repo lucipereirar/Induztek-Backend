@@ -41,7 +41,7 @@ public class EquipoService {
         equipo.setId(null);
         equipo.setCodigo(codigo);
         equipo.setTipo(equipo.getTipo().trim());
-        equipo.setFotoUrl(equipo.getFotoUrl().trim());
+        equipo.setFotoUrl(textoONulo(equipo.getFotoUrl()));
         return equipoRepository.save(equipo);
     }
 
@@ -57,7 +57,7 @@ public class EquipoService {
 
         existente.setCodigo(codigo);
         existente.setTipo(datos.getTipo().trim());
-        existente.setFotoUrl(datos.getFotoUrl().trim());
+        existente.setFotoUrl(textoONulo(datos.getFotoUrl()));
         return equipoRepository.save(existente);
     }
 
@@ -68,5 +68,10 @@ public class EquipoService {
                     "No existe un equipo con id " + id + ".");
         }
         equipoRepository.deleteById(id);
+    }
+
+    // La foto es opcional: un equipo sin foto llega con fotoUrl = null.
+    private String textoONulo(String texto) {
+        return texto == null ? null : texto.trim();
     }
 }
